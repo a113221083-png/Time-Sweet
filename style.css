@@ -1,0 +1,716 @@
+/* =========================================
+   Time-Sweet 時光甜點 - 全站共用樣式表 (style.css)
+   遵循 PRD 溫和奶油白視覺規範與原生 RWD 架構
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap');
+
+:root {
+  --bg-cream: #FDFBF7;        /* 溫潤奶油白背景底色 */
+  --brand-primary: #7A5C43;   /* 烘焙焦糖栗棕主色 */
+  --brand-accent: #D9A79C;    /* 法式蜜桃奶茶粉點綴色 */
+  --text-main: #3A322D;       /* 深焙咖啡灰主要內文文字 */
+  --text-muted: #6E635C;      /* 柔和可可灰次要說明文字 */
+  --card-bg: #FFFFFF;         /* 純淨珍珠白卡片底色 */
+  --border-oat: #EDE6DC;      /* 極細燕麥米邊框線條 */
+  --font-heading: 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', sans-serif;
+  --shadow-soft: 0 8px 24px rgba(122, 92, 67, 0.06);
+  --shadow-hover: 0 12px 32px rgba(122, 92, 67, 0.12);
+}
+
+/* 基礎重置與全域設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--brand-primary);
+  line-height: 1.35;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 區塊通用間距與標題 */
+.section-padding {
+  padding: 80px 0;
+}
+
+.bg-white-section {
+  background-color: var(--card-bg);
+  border-top: 1px solid var(--border-oat);
+  border-bottom: 1px solid var(--border-oat);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.section-subtitle {
+  display: inline-block;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  color: var(--brand-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* 按鈕樣式與微互動 */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #634934;
+  box-shadow: 0 6px 16px rgba(122, 92, 67, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   頂部導覽列 (<header class="site-header">)
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(253, 251, 247, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-oat);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  letter-spacing: 0.05em;
+}
+
+.brand-logo span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--brand-accent);
+  margin-left: 6px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  padding: 6px 2px;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--brand-accent);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border-oat);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.35rem;
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+/* =========================================
+   首頁主視覺橫幅 (Hero Banner)
+   ========================================= */
+.hero-banner {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(253, 251, 247, 0.78), rgba(253, 251, 247, 0.88)),
+              url('img/hero_dessert.png') center/cover no-repeat;
+  border-bottom: 1px solid var(--border-oat);
+  padding: 60px 24px;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-oat);
+  color: var(--brand-primary);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.6rem;
+  margin-bottom: 18px;
+  color: var(--brand-primary);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   通用三欄網格與卡片設計 (.card-grid)
+   ========================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.value-card,
+.dessert-card,
+.team-card,
+.menu-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-oat);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.value-card:hover,
+.dessert-card:hover,
+.team-card:hover,
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.value-card {
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.value-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-oat);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--brand-primary);
+}
+
+.value-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.value-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 甜點卡片 */
+.card-img-wrap {
+  aspect-ratio: 1 / 1;
+  background-color: #F4EFE8;
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.dessert-card:hover .card-img-wrap img,
+.menu-card:hover .card-img-wrap img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  background-color: rgba(217, 167, 156, 0.2);
+  color: var(--brand-primary);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.card-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-oat);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-size: 1.05rem;
+}
+
+/* 訂購四步驟區塊 */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.step-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-oat);
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.step-num {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 50%;
+  background-color: var(--brand-accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.step-item h4 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.step-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   內頁通用元件 (Page Header / Split / Filter / FAQ / Form)
+   ========================================= */
+.page-header {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-oat);
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.split-media img {
+  border-radius: 16px;
+  border: 1px solid var(--border-oat);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 菜單分類篩選器 */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: 1px solid var(--border-oat);
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  border-color: var(--brand-primary);
+}
+
+/* 客製蛋糕規格表 */
+.spec-table-wrap {
+  overflow-x: auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-oat);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-oat);
+  font-size: 0.95rem;
+}
+
+.spec-table th {
+  color: var(--brand-primary);
+  font-family: var(--font-heading);
+  background-color: var(--bg-cream);
+}
+
+/* FAQ 手風琴 */
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-oat);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 18px 24px;
+  background: none;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--brand-primary);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--brand-accent);
+}
+
+.faq-item.active .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 24px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  border-top: 1px dashed var(--border-oat);
+  padding-top: 14px;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* 預約表單與地圖 */
+.map-frame {
+  width: 100%;
+  height: 360px;
+  border: 1px solid var(--border-oat);
+  border-radius: 16px;
+}
+
+.booking-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-oat);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--brand-primary);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-oat);
+  border-radius: 10px;
+  background-color: var(--bg-cream);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  background-color: #FFFFFF;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background-color: #F2F7F4;
+  border: 1px solid #C5DDD0;
+  color: #2D5A4C;
+  font-weight: 500;
+}
+
+.form-feedback.show {
+  display: block;
+}
+
+/* =========================================
+   全站共用頁尾 (<footer>)
+   ========================================= */
+.site-footer {
+  background-color: #F6F1EA;
+  border-top: 1px solid var(--border-oat);
+  padding: 56px 0 32px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 36px;
+}
+
+.footer-brand h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.footer-col h4 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-oat);
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   RWD 響應式手機版斷點 (@media max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-cream);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border-oat);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero-content h1 {
+    font-size: 1.95rem;
+  }
+
+  .card-grid,
+  .steps-grid,
+  .split-layout,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-card {
+    padding: 24px;
+  }
+}
