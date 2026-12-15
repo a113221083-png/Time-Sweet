@@ -223,7 +223,7 @@ img {
   justify-content: center;
   text-align: center;
   background: linear-gradient(rgba(253, 251, 247, 0.78), rgba(253, 251, 247, 0.88)),
-              url('img/hero_dessert.png') center/cover no-repeat;
+              url('img/hero_dessert.jpg') center/cover no-repeat;
   border-bottom: 1px solid var(--border-oat);
   padding: 60px 24px;
 }
